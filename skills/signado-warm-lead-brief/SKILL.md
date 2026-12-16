@@ -23,7 +23,7 @@ Turn the latest Signado discovery runs into a short brief: who to contact, what 
    - one suggested opening line that references what they said, or the post they reacted to
 4. When the user wants the full story on one person, call `get_warm_lead_detail` with their `contact_id`.
 5. Ask which leads are worth contacting before doing anything paid.
-6. For approved leads, call `draft_message` with their `contact_ids` (at most 5 per call) and a new `idempotency_key`. It uses the LinkedIn DM template by default; call `list_templates` first if the user wants another template.
+6. For approved leads, call `draft_message` with their `contact_ids` (at most 5 per call) and a new `idempotency_key`. It uses the "Reply to their point" template by default; call `list_templates` first if the user wants another template.
 7. Only if the user wants email outreach, call `find_email` with the approved `contact_ids` and a new `idempotency_key`.
 8. Report the `credits_charged` and `balance_after` values from each paid response.
 
