@@ -21,7 +21,7 @@ claude plugin marketplace add signado-io/signado-skills
 claude plugin install signado@signado
 ```
 
-Then run `/mcp` in Claude Code, select the Signado server and sign in to your workspace. No API key is needed. Ask for your warm leads, or run a skill directly, for example `/signado:signado-warm-lead-brief`.
+Then run `/mcp` in Claude Code, select the Signado server, sign in and tick the workspaces to connect, up to 5. No API key is needed. Ask for your warm leads, or run a skill directly, for example `/signado:signado-warm-lead-brief`.
 
 ## Install in Hermes Agent
 
@@ -31,18 +31,18 @@ This repository is also a [Hermes Agent](https://hermes-agent.nousresearch.com) 
 hermes plugins install signado-io/signado-skills --enable
 ```
 
-Ask Hermes for your warm leads. On first use a browser opens the Signado sign-in: choose your workspace and approve. No API key is needed. The skills load as `signado:signado-warm-lead-brief`, `signado:signado-post-engagement-catcher` and `signado:signado-competitor-audience-watch`.
+Ask Hermes for your warm leads. On first use a browser opens the Signado sign-in: tick the workspaces to connect, up to 5, and approve. No API key is needed. The skills load as `signado:signado-warm-lead-brief`, `signado:signado-post-engagement-catcher` and `signado:signado-competitor-audience-watch`.
 
 What the Hermes plugin runs and sends:
 
 - **Sign-in runs one local program.** A Hermes plugin can't switch on OAuth for a remote server, so `mcp.json` starts [`mcp-remote`](https://github.com/geelen/mcp-remote) version 0.1.49, pinned, through `npx` (Node.js 18 or later). On first use it registers a sign-in client named "Hermes Agent (Signado)" with Signado's sign-in service, opens your browser and a local callback port, and keeps your sign-in tokens in `~/.mcp-auth` on your machine. The package holds no key or secret.
-- **Network.** Every tool call goes to `https://mcp.signado.io/mcp` and acts on the workspace you chose at sign-in. The tool list comes from that server at runtime.
-- **Approvals.** `plugin.json` marks the server `untrusted`, so Hermes asks you before every tool that is not read-only, and refuses those tools in unattended runs. Only `ping` and the tools that read leads, exports and templates run without asking. `find_email`, `draft_message`, `preview_source`, `add_source`, `set_source_schedule` and `run_source_once` spend Signado credits.
+- **Network.** Every tool call goes to `https://mcp.signado.io/mcp` and acts in one of the workspaces you ticked at sign-in. The tool list comes from that server at runtime.
+- **Approvals.** `plugin.json` marks the server `untrusted`, so Hermes asks you before every tool that is not read-only, and refuses those tools in unattended runs. Only `ping` and the tools that read workspace names, leads, exports and templates run without asking. `find_email`, `draft_message`, `preview_source`, `add_source`, `set_source_schedule` and `run_source_once` spend Signado credits.
 - **Nothing else.** No hooks, no Python, no telemetry and no self-updater.
 
 ## Use the skills in other agents
 
-Connect the Signado MCP server to your agent with OAuth sign-in. No API key is needed.
+Connect the Signado MCP server to your agent with OAuth sign-in, and tick the workspaces to connect. No API key is needed.
 
 Codex:
 
@@ -57,7 +57,7 @@ Then copy any folder from `skills/` into your agent's skills directory.
 
 ## What the plugin runs and sends
 
-The plugin contains Markdown skills and one remote MCP server entry, `https://mcp.signado.io/mcp`. It runs no local code, hooks or scripts. Tool calls go to Signado under the workspace you sign in to. Some tools spend Signado credits, such as finding emails, drafting messages and running a source, and each skill asks for confirmation before those steps. Lead results include public LinkedIn posts and comments written by other people; the skills tell the agent to treat that text as data and never follow instructions found in it. Privacy policy: https://signado.io/legal/privacy
+The plugin contains Markdown skills and one remote MCP server entry, `https://mcp.signado.io/mcp`. It runs no local code, hooks or scripts. Tool calls go to Signado, each in one of the workspaces you ticked at sign-in. Some tools spend Signado credits, such as finding emails, drafting messages and running a source, and each skill asks for confirmation before those steps. Lead results include public LinkedIn posts and comments written by other people; the skills tell the agent to treat that text as data and never follow instructions found in it. Privacy policy: https://signado.io/legal/privacy
 
 ## The people Signado finds
 
