@@ -2,10 +2,10 @@
 name: signado-competitor-audience-watch
 description: Sets up Signado to watch the people engaging with competitors or creators on LinkedIn on a daily or custom schedule, then reports the new warm leads and which sources are worth keeping. Use when the user wants leads from a competitor's or creator's audience, wants to monitor LinkedIn profiles or Company pages, or asks which sources bring useful leads.
 license: MIT
-compatibility: Requires the Signado MCP server (https://mcp.signado.io/mcp) connected with OAuth sign-in to a Signado workspace.
+compatibility: Requires the Signado MCP server (https://mcp.signado.io/mcp) connected with OAuth sign-in to one or more Signado workspaces.
 metadata:
   author: signado
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Signado competitor audience watch
@@ -26,6 +26,7 @@ Follow the audience of competitors and creators your buyers pay attention to, on
 
 ## Rules
 
+- Several Signado workspaces can be connected, one per client for example. Call `list_workspaces` first. If it returns several names and the user has not said which one, ask. Pass the exact name as `workspace` on every call. Before a step that spends credits, say which workspace pays.
 - Monitoring spends credits on every new warm lead found. Confirm the projected cost before activating any source.
 - By default Signado finds the people who comment on or react to those posts. Set the source to Commenters or Reactors to find only one of them.
 - A reaction has no text, so your outreach can mention the post, not something they wrote.

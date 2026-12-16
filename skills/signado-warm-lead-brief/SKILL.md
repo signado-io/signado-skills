@@ -2,10 +2,10 @@
 name: signado-warm-lead-brief
 description: Builds a brief of the best new warm leads from Signado, people posting or commenting about the user's market on LinkedIn, shows exactly what each person said, and drafts first messages for the leads the user approves. Use when the user asks for warm leads, a daily or morning lead brief, who to contact today, or LinkedIn prospects from Signado.
 license: MIT
-compatibility: Requires the Signado MCP server (https://mcp.signado.io/mcp) connected with OAuth sign-in to a Signado workspace.
+compatibility: Requires the Signado MCP server (https://mcp.signado.io/mcp) connected with OAuth sign-in to one or more Signado workspaces.
 metadata:
   author: signado
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Signado warm lead brief
@@ -29,6 +29,7 @@ Turn the latest Signado discovery runs into a short brief: who to contact, what 
 
 ## Rules
 
+- Several Signado workspaces can be connected, one per client for example. Call `list_workspaces` first. If it returns several names and the user has not said which one, ask. Pass the exact name as `workspace` on every call. Before a step that spends credits, say which workspace pays.
 - `draft_message` and `find_email` cost credits per contact. State the cost and wait for the user's confirmation before calling either.
 - Quote what each person said exactly. Never invent context they did not write.
 - Reuse an `idempotency_key` only to retry a call whose result was uncertain.
