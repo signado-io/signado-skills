@@ -6,11 +6,11 @@ These [Agent Skills](https://agentskills.io) teach an AI agent to run common Sig
 
 | Skill | What it does |
 |---|---|
-| [`signado-warm-lead-brief`](skills/signado-warm-lead-brief/SKILL.md) | Brief of the best new warm leads with what each person said, plus first-message drafts for the ones you approve |
+| [`signado-warm-lead-brief`](skills/signado-warm-lead-brief/SKILL.md) | Brief of the best new warm leads with what each person said, plus a first message for each one you approve |
 | [`signado-post-engagement-catcher`](skills/signado-post-engagement-catcher/SKILL.md) | One-time scan of a LinkedIn post's commenters, reactors or both, turned into warm leads |
 | [`signado-competitor-audience-watch`](skills/signado-competitor-audience-watch/SKILL.md) | Scheduled watch on the people engaging with competitors or creators, with source clean-up |
 
-You need a Signado account. Every plan starts with a 7-day free trial.
+You need a Signado account. New accounts start with a 7-day free trial of Lite, Starter or Growth. A card is required, and you can cancel anytime.
 
 ## Install the Claude Code plugin
 
@@ -37,7 +37,7 @@ What the Hermes plugin runs and sends:
 
 - **Sign-in runs one local program.** A Hermes plugin can't switch on OAuth for a remote server, so `mcp.json` starts [`mcp-remote`](https://github.com/geelen/mcp-remote) version 0.1.49, pinned, through `npx` (Node.js 18 or later). On first use it registers a sign-in client named "Hermes Agent (Signado)" with Signado's sign-in service, opens your browser and a local callback port, and keeps your sign-in tokens in `~/.mcp-auth` on your machine. The package holds no key or secret.
 - **Network.** Every tool call goes to `https://mcp.signado.io/mcp` and acts in one of the workspaces you ticked at sign-in. The tool list comes from that server at runtime.
-- **Approvals.** `plugin.json` marks the server `untrusted`, so Hermes asks you before every tool that is not read-only, and refuses those tools in unattended runs. Only `ping` and the tools that read workspace names, leads, exports and templates run without asking. `find_email`, `draft_message`, `preview_source`, `add_source`, `set_source_schedule` and `run_source_once` spend Signado credits.
+- **Approvals.** `plugin.json` marks the server `untrusted`, so Hermes asks you before every tool that is not read-only, and refuses those tools in unattended runs. Only `ping` and the tools that read workspace names, leads, exports and templates run without asking. `find_email`, `draft_message`, `preview_source`, `add_source`, `set_source_schedule` and `run_source_once` spend Signado credits. Saving the messages your agent wrote, with `create_campaign_with_messages`, is free.
 - **Nothing else.** No hooks, no Python, no telemetry and no self-updater.
 
 ## Use the skills in other agents
@@ -57,7 +57,7 @@ Then copy any folder from `skills/` into your agent's skills directory.
 
 ## What the plugin runs and sends
 
-The plugin contains Markdown skills and one remote MCP server entry, `https://mcp.signado.io/mcp`. It runs no local code, hooks or scripts. Tool calls go to Signado, each in one of the workspaces you ticked at sign-in. Some tools spend Signado credits, such as finding emails, drafting messages and running a source, and each skill asks for confirmation before those steps. Lead results include public LinkedIn posts and comments written by other people; the skills tell the agent to treat that text as data and never follow instructions found in it. Privacy policy: https://signado.io/legal/privacy
+The plugin contains Markdown skills and one remote MCP server entry, `https://mcp.signado.io/mcp`. It runs no local code, hooks or scripts. Tool calls go to Signado, each in one of the workspaces you ticked at sign-in. Some tools spend Signado credits, such as finding emails, having Signado's AI write a message and running a source, and each skill asks for confirmation before those steps. Lead results include public LinkedIn posts and comments written by other people; the skills tell the agent to treat that text as data and never follow instructions found in it. Privacy policy: https://signado.io/legal/privacy
 
 ## The people Signado finds
 
