@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Signado MCP server (https://mcp.signado.io/mcp) connected with OAuth sign-in to one or more Signado workspaces.
 metadata:
   author: signado
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Signado post engagement catcher
@@ -21,7 +21,7 @@ Scan the people engaging with one LinkedIn post, once, and turn them into warm l
 5. Agree a maximum credit amount with the user, then call `run_source_once` with the `source_id`, that amount as `max_credits`, and `confirm` true. Scanning both commenters and reactors needs room for at least two leads.
 6. The run finishes in the background. When the user checks back, call `list_warm_leads` with `discovered_after` set to the time the run started.
 7. For each person, show their name, role, company and, for commenters, exactly what they wrote. Reactors have no comment text.
-8. Ask which people deserve a message. Write each message yourself, show them to the user, then save everyone with one `create_campaign_with_messages` call (a `campaign_name`, and `messages` with a `contact_id` and a `message` for each person). It is free and sends nothing to the leads. Use `draft_message` only if the user asks Signado to write or names a template. Confirm the cost before `draft_message` or `find_email`.
+8. Ask which people deserve a message. Write each message yourself, show them to the user, then save everyone with one `create_campaign_with_messages` call (a `campaign_name`, the `language` of your messages: `en-US`, `en-GB`, `es`, `fr` or `de`, and `messages` with a `contact_id` and a `message` for each person). It is free and sends nothing to the leads. Each person also gets a follow-up and a closing, sent only if they do not reply: Signado's default ones when `follow_up` and `closing` are left out, your own when the user asks or when your messages are in another language, none for an empty text. Use `draft_message` only if the user asks Signado to write or names a template. Confirm the cost before `draft_message` or `find_email`.
 
 ## Rules
 
