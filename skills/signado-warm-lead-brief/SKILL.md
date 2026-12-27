@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Signado MCP server (https://mcp.signado.io/mcp) connected with OAuth sign-in to one or more Signado workspaces.
 metadata:
   author: signado
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Signado warm lead brief
@@ -23,7 +23,8 @@ Turn the latest Signado discovery runs into a short brief: who to contact, what 
    - one suggested opening line that references what they said, or the post they reacted to
 4. When the user wants the full story on one person, call `get_warm_lead_detail` with their `contact_id`.
 5. Ask which leads are worth contacting before writing to anyone or doing anything paid.
-6. For approved leads, write each person's message yourself, from what they said, and show the messages to the user. Once they agree, save everyone with one `create_campaign_with_messages` call: a `campaign_name`, and `messages` with a `contact_id` and a `message` for each person. It is free and sends nothing to the leads: the user reviews and sends the campaign in the Signado app.
+6. For approved leads, write each person's message yourself, from what they said, and show the messages to the user. Once they agree, save everyone with one `create_campaign_with_messages` call: a `campaign_name`, the `language` of your messages (`en-US`, `en-GB`, `es`, `fr` or `de`), and `messages` with a `contact_id` and a `message` for each person. It is free and sends nothing to the leads: the user reviews and sends the campaign in the Signado app.
+   - Each person also gets a follow-up and a closing, sent only if they do not reply. Leave `follow_up` and `closing` out and Signado adds its default ones in that `language`. Write your own when the user asks, and always when your messages are in another language. Pass an empty text to send none. Tell the user which it is.
    - If the answer lists `problems`, nothing was saved. Fix or remove those people, then call again with everyone.
    - If it answers `needs_confirmation`, the workspace sends finished campaigns to a webhook automatically. Tell the user, and repeat the call with `confirm` true only after they agree.
 7. Only if the user asks Signado to write, or names one of their templates, call `draft_message` instead, with the approved `contact_ids` (at most 5 per call when Signado's AI writes) and a new `idempotency_key`. It uses the "Reply to their point" template by default; call `list_templates` first if the user wants another template.
